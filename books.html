@@ -23,6 +23,91 @@
     }
     .back-to-top:hover { transform: translateY(-3px); }
     .back-to-top[hidden] { display: none; }
+
+    /* ── Book Order Modal ── */
+    .book-modal-overlay{position:fixed;inset:0;background:rgba(11,25,41,.65);z-index:1500;display:flex;align-items:center;justify-content:center;padding:16px;}
+    .book-modal-overlay[hidden]{display:none;}
+    .book-modal{background:#fff;border-radius:16px;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.35);position:relative;}
+    /* stepper */
+    .bom-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0;}
+    .bom-stepper{display:flex;align-items:center;flex:1;}
+    .bom-step-dot{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;white-space:nowrap;}
+    .bom-step-dot .bom-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;background:#ddd;color:#999;flex-shrink:0;transition:background .3s,color .3s;}
+    .bom-step-dot .bom-label{color:#aaa;transition:color .3s;}
+    .bom-step-dot.bom-active .bom-num{background:var(--navy);color:#fff;}
+    .bom-step-dot.bom-active .bom-label{color:var(--navy);}
+    .bom-step-dot.bom-done .bom-num{background:var(--gold);color:var(--navy);}
+    .bom-step-dot.bom-done .bom-label{color:var(--navy);}
+    .bom-step-line{flex:1;height:2px;background:#ddd;margin:0 8px;transition:background .3s;}
+    .bom-step-line.bom-done{background:var(--gold);}
+    .bom-close{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:1rem;color:#666;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:12px;transition:background .2s;}
+    .bom-close:hover{background:#f5f5f5;}
+    /* body */
+    .bom-body{padding:24px;}
+    /* step 1 */
+    .bom-preview{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start;}
+    .bom-preview img{width:100%;border-radius:8px;border:1px solid #eee;object-fit:cover;}
+    .bom-info h3{font-size:1rem;line-height:1.3;margin:0 0 4px;}
+    .bom-info .bom-edition-label{font-size:.8rem;color:#888;margin:0 0 10px;display:block;}
+    .bom-unit-price{font-size:.9rem;color:#555;margin:0 0 16px;}
+    .bom-unit-price span{color:var(--gold);font-weight:700;}
+    .bom-qty-row{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+    .bom-qty-row label{font-size:.85rem;font-weight:600;color:#444;}
+    .bom-qty-ctrl{display:flex;align-items:center;}
+    .bom-qty-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid #ccc;background:#fff;cursor:pointer;font-size:1.2rem;font-weight:300;color:#333;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;}
+    .bom-qty-btn:hover{border-color:var(--navy);color:var(--navy);}
+    .bom-qty-val{width:48px;text-align:center;font-size:1rem;font-weight:600;border:none;outline:none;padding:0;background:transparent;}
+    .bom-qty-val::-webkit-outer-spin-button,.bom-qty-val::-webkit-inner-spin-button{-webkit-appearance:none;}
+    .bom-qty-val{-moz-appearance:textfield;}
+    .bom-total-box{background:#fdf9f2;border:1px solid #ede0c5;border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;}
+    .bom-total-box .bom-tl{font-size:.88rem;color:#555;font-weight:600;}
+    .bom-total-box .bom-ta{font-size:1.25rem;font-weight:700;color:var(--gold);}
+    /* step 2 */
+    .bom-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .bom-field{display:flex;flex-direction:column;gap:5px;}
+    .bom-field.bom-full{grid-column:1 / -1;}
+    .bom-field label{font-size:.82rem;font-weight:700;color:#333;letter-spacing:.02em;}
+    .bom-field input,.bom-field select,.bom-field textarea{border:1.5px solid #ddd;border-radius:8px;padding:9px 13px;font-size:.9rem;font-family:inherit;outline:none;transition:border-color .2s;background:#fff;color:#222;}
+    .bom-field input:focus,.bom-field select:focus,.bom-field textarea:focus{border-color:var(--navy);}
+    .bom-field input.bom-err,.bom-field select.bom-err{border-color:#c0392b;}
+    .bom-field textarea{min-height:80px;resize:vertical;}
+    .bom-subhead{margin:0 0 4px;font-size:1.05rem;}
+    .bom-sub{font-size:.85rem;color:#888;margin:0 0 18px;}
+    /* step 3 */
+    .bom-rev-card{border:1px solid #eee;border-radius:10px;padding:14px;display:flex;gap:14px;align-items:center;margin-bottom:16px;}
+    .bom-rev-card img{width:72px;height:72px;object-fit:cover;border-radius:6px;border:1px solid #eee;flex-shrink:0;}
+    .bom-rev-card h4{margin:0 0 3px;font-size:.92rem;}
+    .bom-rev-card p{margin:0;color:#888;font-size:.82rem;}
+    .bom-price-tbl{width:100%;border-collapse:collapse;margin-bottom:16px;}
+    .bom-price-tbl td{padding:7px 0;font-size:.88rem;color:#555;}
+    .bom-price-tbl td:last-child{text-align:right;font-weight:600;color:#222;}
+    .bom-price-tbl tr.bom-divider td{border-top:1px solid #eee;padding-top:10px;}
+    .bom-price-tbl .bom-total-row td{font-weight:700;font-size:.95rem;}
+    .bom-price-tbl .bom-total-row td:last-child{color:var(--gold);font-size:1.05rem;}
+    .bom-delivery{background:#f4f7fb;border-radius:10px;padding:14px 16px;margin-bottom:18px;}
+    .bom-delivery h5{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:800;margin:0 0 10px;}
+    .bom-delivery p{margin:4px 0;font-size:.84rem;color:#444;}
+    .bom-delivery strong{color:#1a1a1a;}
+    .bom-wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px;border-radius:50px;border:none;background:#25D366;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s;margin-bottom:8px;font-family:inherit;}
+    .bom-wa-btn:hover{background:#1db954;}
+    /* modal footer row */
+    .bom-footer{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid #eee;}
+    .bom-btn-continue{background:var(--navy);color:#fff;border:none;border-radius:50px;padding:11px 26px;font-size:.88rem;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:background .2s;font-family:inherit;}
+    .bom-btn-continue:hover{background:#0d2a40;}
+    .bom-btn-back{background:none;border:none;color:#666;cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:5px;transition:color .2s;font-family:inherit;}
+    .bom-btn-back:hover{color:var(--navy);}
+    .bom-secure{font-size:.78rem;color:#aaa;display:flex;align-items:center;gap:4px;}
+    /* Order Now button on each book card */
+    .btn-order-now{display:block;width:100%;margin-top:14px;padding:10px 0;background:var(--navy);color:var(--gold);border:1.5px solid var(--gold);border-radius:6px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s;font-family:inherit;}
+    .btn-order-now:hover{background:var(--gold);color:var(--navy);}
+    @media(max-width:520px){
+      .bom-preview{grid-template-columns:1fr;}
+      .bom-form-grid{grid-template-columns:1fr;}
+      .bom-step-dot .bom-label{display:none;}
+      .bom-head{padding:16px 16px 0;}
+      .bom-body{padding:16px;}
+      .bom-footer{padding:12px 16px;}
+    }
   </style>
 </head>
 <body>
@@ -103,6 +188,12 @@
           <h3>Principles of Company Law in Nigeria</h3>
           <p>The leading authority on Nigerian company law, covering incorporation, corporate governance, capital structure, directors' duties, and winding-up under the Companies and Allied Matters Act.</p>
           <span class="book-price">&#8358;45,000</span>
+          <button class="btn-order-now"
+                  data-title="Principles of Company Law in Nigeria"
+                  data-edition="5th Edition"
+                  data-price="45000"
+                  data-img="assets/images/books/books-books-list-1.png"
+                  onclick="openBookOrder(this)">Order Now</button>
         </div>
       </div>
 
@@ -118,6 +209,12 @@
           <h3>Company Securities: Law and Practice</h3>
           <p>A rigorous treatment of securities law in Nigeria, examining the legal framework governing shares, debentures, the capital market, and investor protection.</p>
           <span class="book-price">&#8358;45,000</span>
+          <button class="btn-order-now"
+                  data-title="Company Securities: Law and Practice"
+                  data-edition="2nd Edition"
+                  data-price="45000"
+                  data-img="assets/images/books/books-books-list-2.png"
+                  onclick="openBookOrder(this)">Order Now</button>
         </div>
       </div>
 
@@ -133,6 +230,12 @@
           <h3>Foundations of Corporate Law</h3>
           <p>An accessible introduction to the core principles of corporate law, designed for students and practitioners seeking a sound grounding in Nigerian corporate legal theory and practice.</p>
           <span class="book-price">&#8358;20,000</span>
+          <button class="btn-order-now"
+                  data-title="Foundations of Corporate Law"
+                  data-edition="1st Edition"
+                  data-price="20000"
+                  data-img="assets/images/books/books-books-list-3.png"
+                  onclick="openBookOrder(this)">Order Now</button>
         </div>
       </div>
 
@@ -148,6 +251,12 @@
           <h3>A Treatise on the Application of ILO Conventions in Nigeria</h3>
           <p>A scholarly analysis of the domestication and application of International Labour Organisation conventions within Nigeria's legal framework, covering key labour standards and their enforcement.</p>
           <span class="book-price">&#8358;20,000</span>
+          <button class="btn-order-now"
+                  data-title="A Treatise on the Application of ILO Conventions in Nigeria"
+                  data-edition="1st Edition"
+                  data-price="20000"
+                  data-img="assets/images/books/books-books-list-4.png"
+                  onclick="openBookOrder(this)">Order Now</button>
         </div>
       </div>
 
@@ -163,6 +272,12 @@
           <h3>A Handbook of Nigerian Business Law</h3>
           <p>A practical guide to the legal environment of business in Nigeria, covering contracts, commercial transactions, business structures, and regulatory compliance for practitioners and students alike.</p>
           <span class="book-price">&#8358;10,000</span>
+          <button class="btn-order-now"
+                  data-title="A Handbook of Nigerian Business Law"
+                  data-edition="2nd Edition"
+                  data-price="10000"
+                  data-img="assets/images/books/books-books-list-5.png"
+                  onclick="openBookOrder(this)">Order Now</button>
         </div>
       </div>
 
@@ -201,7 +316,7 @@
             <div class="payment-row"><strong>Lagos:</strong><span>4B Ado Ibrahim Street, Sabo, Yaba</span></div>
             <div class="payment-row"><strong>Abuja:</strong><span>Apt.05, Plot 830 Emmanuel Aguna Crescent, Jabi</span></div>
             <div class="payment-row"><strong>Warri:</strong><span>No. 4 Erievwoka Vote Street, Ekpan-Effurun, Delta State</span></div>
-            <div class="payment-row"><strong>Hours:</strong><span>Mon – Fri, 8:00am – 5:00pm</span></div>
+            <div class="payment-row"><strong>Hours:</strong><span>Mon – Fri, 8:00am – 6:00pm</span></div>
           </div>
           <p style="color:rgba(255,255,255,.6); font-size:.85rem; margin-top:16px;">Cash and bank transfers accepted in-person. Please bring proof of payment when collecting.</p>
         </div>
@@ -276,6 +391,354 @@
   <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 <button class="back-to-top" aria-label="Back to top" hidden>&#8679;</button>
+
+<!-- BOOK ORDER MODAL -->
+<div id="book-order-modal" class="book-modal-overlay" hidden role="dialog" aria-modal="true" aria-label="Book Order">
+  <div class="book-modal">
+
+    <!-- Header: stepper + close -->
+    <div class="bom-head">
+      <div class="bom-stepper">
+        <div class="bom-step-dot bom-active" id="bom-dot-1">
+          <span class="bom-num">1</span>
+          <span class="bom-label">Your Order</span>
+        </div>
+        <div class="bom-step-line" id="bom-line-1"></div>
+        <div class="bom-step-dot" id="bom-dot-2">
+          <span class="bom-num">2</span>
+          <span class="bom-label">Your Details</span>
+        </div>
+        <div class="bom-step-line" id="bom-line-2"></div>
+        <div class="bom-step-dot" id="bom-dot-3">
+          <span class="bom-num">3</span>
+          <span class="bom-label">Pay &amp; Confirm</span>
+        </div>
+      </div>
+      <button class="bom-close" id="bom-close" type="button" aria-label="Close">&#10005;</button>
+    </div>
+
+    <!-- STEP 1: Your Order -->
+    <div id="bom-step-1">
+      <div class="bom-body">
+        <div class="bom-preview">
+          <img id="bom-img" src="" alt="">
+          <div class="bom-info">
+            <h3 id="bom-title"></h3>
+            <span class="bom-edition-label" id="bom-edition"></span>
+            <p class="bom-unit-price">Unit price: <span id="bom-unit-price"></span></p>
+            <div class="bom-qty-row">
+              <label for="bom-qty">Qty</label>
+              <div class="bom-qty-ctrl">
+                <button class="bom-qty-btn" id="bom-qty-minus" type="button" aria-label="Decrease quantity">&#8722;</button>
+                <input id="bom-qty" class="bom-qty-val" type="number" min="1" value="1" aria-label="Quantity">
+                <button class="bom-qty-btn" id="bom-qty-plus" type="button" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="bom-total-box">
+              <span class="bom-tl">Order Total</span>
+              <span class="bom-ta" id="bom-total"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bom-footer">
+        <span class="bom-secure">&#128274; Secure checkout</span>
+        <button class="bom-btn-continue" id="bom-continue-1" type="button">CONTINUE &#8594;</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Your Details -->
+    <div id="bom-step-2" hidden>
+      <div class="bom-body">
+        <h3 class="bom-subhead">Your Details</h3>
+        <p class="bom-sub">Tell us how to reach you and fulfil your order.</p>
+        <div class="bom-form-grid">
+          <div class="bom-field">
+            <label for="bom-name">Full Name <span style="color:#c0392b;" aria-hidden="true">*</span></label>
+            <input id="bom-name" type="text" placeholder="Your full name" autocomplete="name">
+          </div>
+          <div class="bom-field">
+            <label for="bom-phone">Phone Number <span style="color:#c0392b;" aria-hidden="true">*</span></label>
+            <input id="bom-phone" type="tel" placeholder="+234 800 000 0000" autocomplete="tel">
+          </div>
+          <div class="bom-field bom-full">
+            <label for="bom-email">Email Address <span style="color:#c0392b;" aria-hidden="true">*</span></label>
+            <input id="bom-email" type="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="bom-field bom-full">
+            <label for="bom-fulfilment">Fulfilment Method <span style="color:#c0392b;" aria-hidden="true">*</span></label>
+            <select id="bom-fulfilment">
+              <option value="">How would you like your order?</option>
+              <option value="Pickup – Lagos (Yaba)">Pickup – Lagos (Yaba)</option>
+              <option value="Pickup – Abuja (Jabi)">Pickup – Abuja (Jabi)</option>
+              <option value="Pickup – Warri (Ekpan-Effurun)">Pickup – Warri (Ekpan-Effurun)</option>
+              <option value="Delivery">Delivery</option>
+            </select>
+          </div>
+          <div class="bom-field bom-full" id="bom-delivery-addr-wrap" style="display:none;">
+            <label for="bom-delivery-addr">Delivery Address <span style="color:#c0392b;" aria-hidden="true">*</span></label>
+            <textarea id="bom-delivery-addr" placeholder="Your full delivery address including street, city, and state&#8230;" style="min-height:70px;"></textarea>
+          </div>
+          <div class="bom-field bom-full">
+            <label for="bom-date">Preferred Date <span style="color:#c0392b;" aria-hidden="true">*</span></label>
+            <input id="bom-date" type="date">
+          </div>
+          <div class="bom-field bom-full">
+            <label for="bom-notes">Special Instructions</label>
+            <textarea id="bom-notes" placeholder="Delivery address, special requests, or any other notes&#8230;"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="bom-footer">
+        <button class="bom-btn-back" id="bom-back-2" type="button">&#8592; Back</button>
+        <button class="bom-btn-continue" id="bom-continue-2" type="button">REVIEW ORDER &#8594;</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Pay & Confirm -->
+    <div id="bom-step-3" hidden>
+      <div class="bom-body">
+        <div class="bom-rev-card">
+          <img id="bom-rev-img" src="" alt="">
+          <div>
+            <h4 id="bom-rev-title"></h4>
+            <p id="bom-rev-qty-label"></p>
+          </div>
+        </div>
+        <table class="bom-price-tbl" role="presentation">
+          <tr>
+            <td>Unit Price</td>
+            <td id="bom-rev-unit"></td>
+          </tr>
+          <tr>
+            <td>Quantity</td>
+            <td id="bom-rev-qty"></td>
+          </tr>
+          <tr>
+            <td>Subtotal</td>
+            <td id="bom-rev-subtotal"></td>
+          </tr>
+          <tr class="bom-divider"><td colspan="2"></td></tr>
+          <tr class="bom-total-row">
+            <td>Total Payable</td>
+            <td id="bom-rev-total"></td>
+          </tr>
+        </table>
+        <div class="bom-delivery">
+          <h5>Delivery Details</h5>
+          <p><strong>Name:</strong> <span id="bom-rev-name"></span></p>
+          <p><strong>Phone:</strong> <span id="bom-rev-phone"></span> &nbsp;&middot;&nbsp; <strong>Email:</strong> <span id="bom-rev-email"></span></p>
+          <p><strong>Fulfilment:</strong> <span id="bom-rev-fulfilment"></span></p>
+          <p id="bom-rev-addr-row" style="display:none;"><strong>Address:</strong> <span id="bom-rev-addr"></span></p>
+          <p><strong>Date:</strong> <span id="bom-rev-date"></span></p>
+          <p id="bom-rev-notes-row" style="display:none;"><strong>Notes:</strong> <span id="bom-rev-notes"></span></p>
+        </div>
+        <button class="bom-wa-btn" id="bom-wa-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order via WhatsApp
+        </button>
+      </div>
+      <div class="bom-footer">
+        <button class="bom-btn-back" id="bom-back-3" type="button">&#8592; Edit Details</button>
+        <span class="bom-secure">&#128274; Your data is safe with us</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var S={title:'',edition:'',price:0,img:'',qty:1,name:'',phone:'',email:'',fulfilment:'',date:'',notes:'',addr:''};
+
+  /* ── Helpers ── */
+  function fmt(n){
+    /* Locale-independent comma formatter — avoids toLocaleString('en-NG') browser support gaps */
+    return '₦'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  }
+  function formatDate(iso){
+    /* Convert YYYY-MM-DD → "15 December 2026" */
+    if(!iso)return '';
+    var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var p=iso.split('-');
+    if(p.length!==3)return iso;
+    return parseInt(p[2],10)+' '+months[parseInt(p[1],10)-1]+' '+p[0];
+  }
+
+  function openBookOrder(btn){
+    S.title  =btn.dataset.title;
+    S.edition=btn.dataset.edition;
+    S.price  =parseInt(btn.dataset.price,10);
+    S.img    =btn.dataset.img;
+    S.qty    =1;
+    document.getElementById('bom-img').src                =S.img;
+    document.getElementById('bom-img').alt                =S.title;
+    document.getElementById('bom-title').textContent      =S.title;
+    document.getElementById('bom-edition').textContent    =S.edition;
+    document.getElementById('bom-unit-price').textContent =fmt(S.price);
+    setQty(1);
+    /* clear all form fields and error states */
+    ['bom-name','bom-phone','bom-email','bom-date','bom-notes','bom-delivery-addr'].forEach(function(id){
+      var el=document.getElementById(id);
+      el.value=''; el.classList.remove('bom-err');
+    });
+    var fs=document.getElementById('bom-fulfilment');
+    fs.value=''; fs.classList.remove('bom-err');
+    document.getElementById('bom-delivery-addr-wrap').style.display='none';
+    goTo(1);
+    document.getElementById('book-order-modal').hidden=false;
+    document.body.style.overflow='hidden';
+  }
+  window.openBookOrder=openBookOrder;
+
+  function closeModal(){
+    document.getElementById('book-order-modal').hidden=true;
+    document.body.style.overflow='';
+  }
+
+  function setQty(q){
+    if(q<1)q=1;
+    S.qty=q;
+    document.getElementById('bom-qty').value=q;
+    document.getElementById('bom-total').textContent=fmt(S.price*q);
+  }
+
+  function goTo(step){
+    [1,2,3].forEach(function(s){
+      var el=document.getElementById('bom-step-'+s);
+      if(el)el.hidden=(s!==step);
+    });
+    updateStepper(step);
+  }
+
+  function updateStepper(active){
+    [1,2,3].forEach(function(s){
+      var dot=document.getElementById('bom-dot-'+s);
+      dot.classList.remove('bom-active','bom-done');
+      if(s<active)dot.classList.add('bom-done');
+      else if(s===active)dot.classList.add('bom-active');
+    });
+    [1,2].forEach(function(s){
+      var line=document.getElementById('bom-line-'+s);
+      if(line)line.classList.toggle('bom-done',s<active);
+    });
+  }
+
+  function validateStep2(){
+    var ok=true;
+    /* standard required fields */
+    ['bom-name','bom-phone','bom-fulfilment','bom-date'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el.value.trim()){el.classList.add('bom-err');ok=false;}
+      else{el.classList.remove('bom-err');}
+    });
+    /* email: non-empty AND valid format via checkValidity() */
+    var emailEl=document.getElementById('bom-email');
+    if(!emailEl.value.trim()||!emailEl.checkValidity()){
+      emailEl.classList.add('bom-err');ok=false;
+    }else{emailEl.classList.remove('bom-err');}
+    /* delivery address required only when Delivery is chosen */
+    if(document.getElementById('bom-fulfilment').value==='Delivery'){
+      var addrEl=document.getElementById('bom-delivery-addr');
+      if(!addrEl.value.trim()){addrEl.classList.add('bom-err');ok=false;}
+      else{addrEl.classList.remove('bom-err');}
+    }
+    return ok;
+  }
+
+  function buildReview(){
+    S.name      =document.getElementById('bom-name').value.trim();
+    S.phone     =document.getElementById('bom-phone').value.trim();
+    S.email     =document.getElementById('bom-email').value.trim();
+    S.fulfilment=document.getElementById('bom-fulfilment').value;
+    S.date      =document.getElementById('bom-date').value;
+    S.notes     =document.getElementById('bom-notes').value.trim();
+    S.addr      =document.getElementById('bom-delivery-addr').value.trim();
+    var sub=S.price*S.qty;
+
+    document.getElementById('bom-rev-img').src              =S.img;
+    document.getElementById('bom-rev-img').alt              =S.title;
+    document.getElementById('bom-rev-title').textContent    =S.title;
+    document.getElementById('bom-rev-qty-label').textContent=S.qty+' item'+(S.qty>1?'s':'');
+    document.getElementById('bom-rev-unit').textContent     =fmt(S.price);
+    document.getElementById('bom-rev-qty').textContent      =S.qty;
+    document.getElementById('bom-rev-subtotal').textContent =fmt(sub);
+    document.getElementById('bom-rev-total').textContent    =fmt(sub);
+    document.getElementById('bom-rev-name').textContent         =S.name;
+    document.getElementById('bom-rev-phone').textContent        =S.phone;
+    document.getElementById('bom-rev-email').textContent        =S.email;
+    document.getElementById('bom-rev-fulfilment').textContent   =S.fulfilment;
+    document.getElementById('bom-rev-date').textContent         =formatDate(S.date); /* human-readable */
+
+    var ar=document.getElementById('bom-rev-addr-row');
+    if(S.addr){document.getElementById('bom-rev-addr').textContent=S.addr;ar.style.display='';}
+    else{ar.style.display='none';}
+
+    var nr=document.getElementById('bom-rev-notes-row');
+    if(S.notes){document.getElementById('bom-rev-notes').textContent=S.notes;nr.style.display='';}
+    else{nr.style.display='none';}
+  }
+
+  function buildWAUrl(){
+    var sub=S.price*S.qty;
+    var msg=
+      'Hello, I would like to order a book from Prof. Joe Abugu, SAN & Co.:\n\n'+
+      '📚 *Book:* '+S.title+' ('+S.edition+')\n'+
+      '🔢 *Quantity:* '+S.qty+'\n'+
+      '💰 *Unit Price:* '+fmt(S.price)+'\n'+
+      '💵 *Total Payable:* '+fmt(sub)+'\n\n'+
+      '👤 *Name:* '+S.name+'\n'+
+      '📞 *Phone:* '+S.phone+'\n'+
+      '📧 *Email:* '+S.email+'\n'+
+      '🚚 *Fulfilment:* '+S.fulfilment+'\n'+
+      (S.addr?'📍 *Delivery Address:* '+S.addr+'\n':'')+
+      '📅 *Preferred Date:* '+formatDate(S.date)+
+      (S.notes?'\n📝 *Notes:* '+S.notes:'');
+    return 'https://wa.me/2348023020955?text='+encodeURIComponent(msg);
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){
+    /* set minimum selectable date to today */
+    document.getElementById('bom-date').min=new Date().toISOString().split('T')[0];
+
+    var modal=document.getElementById('book-order-modal');
+    modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+    document.getElementById('bom-close').addEventListener('click',closeModal);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeModal();});
+
+    document.getElementById('bom-qty-minus').addEventListener('click',function(){setQty(S.qty-1);});
+    document.getElementById('bom-qty-plus').addEventListener('click',function(){setQty(S.qty+1);});
+    document.getElementById('bom-qty').addEventListener('input',function(){
+      var v=parseInt(this.value,10);
+      if(!isNaN(v)&&v>0){S.qty=v;document.getElementById('bom-total').textContent=fmt(S.price*v);}
+    });
+
+    /* show/hide delivery address when fulfilment changes */
+    document.getElementById('bom-fulfilment').addEventListener('change',function(){
+      var wrap=document.getElementById('bom-delivery-addr-wrap');
+      var isDelivery=(this.value==='Delivery');
+      wrap.style.display=isDelivery?'':'none';
+      if(!isDelivery){
+        var da=document.getElementById('bom-delivery-addr');
+        da.value=''; da.classList.remove('bom-err');
+      }
+    });
+
+    document.getElementById('bom-continue-1').addEventListener('click',function(){goTo(2);});
+    document.getElementById('bom-back-2').addEventListener('click',function(){goTo(1);});
+    document.getElementById('bom-continue-2').addEventListener('click',function(){
+      if(!validateStep2())return;
+      buildReview();
+      goTo(3);
+    });
+    document.getElementById('bom-back-3').addEventListener('click',function(){goTo(2);});
+    document.getElementById('bom-wa-btn').addEventListener('click',function(){
+      window.open(buildWAUrl(),'_blank');
+    });
+  });
+})();
+</script>
+
 <script src="js/main.js"></script>
 </body>
 </html>
